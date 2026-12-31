@@ -1,0 +1,7 @@
+body { font-family: Arial, sans-serif; background: #f2f5f9; color: #222; margin: 0; }
+main { max-width: 700px; margin: 20px auto; padding: 15px; }
+h1 { color: #0d47a1; }
+input, button { padding: 9px; margin: 4px; border-radius: 6px; border: 1px solid #bbb; }
+button { background: #1565c0; color: white; border: none; cursor: pointer; }
+table { width: 100%; background: white; border-collapse: collapse; }
+th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; }
