@@ -22,6 +22,28 @@ app.post("/items", async (req, res) => {
 app.get("/items", async (req, res) => {
   res.json(await Item.find());
 });
+// update an item using its id
+app.put("/items/:id", async (req, res) => {
+  try {
+    const item = await Item.findByIdAndUpdate(req.params.id, req.body,
+      { returnDocument: "after", runValidators: true }); // return new, check rules
+    if (!item) return res.status(404).json({ message: "Item not found" });
+    res.json(item);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+});
+
+// delete an item using its id
+app.delete("/items/:id", async (req, res) => {
+  try {
+    const item = await Item.findByIdAndDelete(req.params.id);
+    if (!item) return res.status(404).json({ message: "Item not found" });
+    res.json({ message: "Item deleted" });
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+});
 mongoose.connect(process.env.MONGO_URI)
   .then(() => {
     console.log("MongoDB connected");
